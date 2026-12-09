@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 UltraPing contributors
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+  -->
+
+<!-- Темы виджетов (WidgetTheme.kt). Варианта values-night нет специально: вид виджета не зависит от темы
+     устройства, его выбирают в настройках. Светлая и тёмная — роли палитры приложения, остальные — между ними. -->
+<resources>
+
+    <!-- Светлая -->
+    <color name="widget_light_background">@color/ultraping_light_surface_container</color>
+    <color name="widget_light_text">@color/ultraping_light_on_surface</color>
+    <color name="widget_light_text_secondary">@color/ultraping_light_on_surface_variant</color>
+    <color name="widget_light_accent">@color/ultraping_light_primary</color>
+    <color name="widget_light_button">@color/ultraping_light_primary_container</color>
+    <color name="widget_light_ping_fair">@color/ultraping_light_tertiary</color>
+    <color name="widget_light_ping_bad">@color/ultraping_light_error</color>
+
+    <!-- Небо: как виджет погоды Samsung — синий градиент сверху вниз, белый текст -->
+    <color name="widget_sky_background">#346EBA</color>
+    <color name="widget_sky_background_end">#558BBA</color>
+    <color name="widget_sky_text">#FFFFFF</color>
+    <color name="widget_sky_text_secondary">#E0EAF6</color>
+    <color name="widget_sky_accent">#FFFFFF</color>
+    <color name="widget_sky_button">#33FFFFFF</color>
+    <color name="widget_sky_ping_good">#B4F5DF</color>
+    <color name="widget_sky_ping_fair">#FFD59A</color>
+    <color name="widget_sky_ping_bad">#FFC2BD</color>
+
+    <!-- Сланцевая: серо-синяя средней яркости -->
+    <color name="widget_slate_background">#4A5A66</color>
+    <color name="widget_slate_text">#F2F5F7</color>
+    <color name="widget_slate_text_secondary">#CAD4DB</color>
+    <color name="widget_slate_accent">#8EE3CB</color>
+    <color name="widget_slate_button">#5E7080</color>
+    <color name="widget_slate_ping_fair">#FFC08A</color>
+    <color name="widget_slate_ping_bad">#FFA8A2</color>
+
+    <!-- Изумрудная: тёмно-зелёная -->
+    <color name="widget_emerald_background">@color/ultraping_dark_primary_container</color>
+    <color name="widget_emerald_text">#E6F5F0</color>
+    <color name="widget_emerald_text_secondary">#A9CFC5</color>
+    <color name="widget_emerald_accent">#7ADBC0</color>
+    <color name="widget_emerald_button">#2B635B</color>
+    <color name="widget_emerald_ping_fair">#FFB77A</color>
+    <color name="widget_emerald_ping_bad">#FF9A94</color>
+
+    <!-- Тёмная -->
+    <color name="widget_dark_background">@color/ultraping_dark_surface_container</color>
+    <color name="widget_dark_text">@color/ultraping_dark_on_surface</color>
+    <color name="widget_dark_text_secondary">@color/ultraping_dark_on_surface_variant</color>
+    <color name="widget_dark_accent">@color/ultraping_dark_primary</color>
+    <color name="widget_dark_button">@color/ultraping_dark_primary_container</color>
+    <color name="widget_dark_ping_fair">@color/ultraping_dark_tertiary</color>
+    <color name="widget_dark_ping_bad">@color/ultraping_dark_error</color>
+</resources>

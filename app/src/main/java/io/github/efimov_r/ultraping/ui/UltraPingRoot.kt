@@ -1,0 +1,51 @@
+/*
+ * Copyright (c) 2026 UltraPing contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+package io.github.efimov_r.ultraping.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.efimov_r.ultraping.ui.main.MainScreen
+import io.github.efimov_r.ultraping.ui.main.MainViewModel
+import io.github.efimov_r.ultraping.ui.settings.SettingsScreen
+import io.github.efimov_r.ultraping.ui.settings.SettingsViewModel
+
+// Весь интерфейс активности: главный экран или настройки поверх него. Замер — только по кнопке
+@Composable
+fun UltraPingRoot() {
+    var isSettingsOpen by rememberSaveable { mutableStateOf(false) }
+    val mainViewModel: MainViewModel = viewModel()
+
+    BackHandler(enabled = isSettingsOpen) { isSettingsOpen = false }
+
+    if (isSettingsOpen) {
+        val settingsViewModel: SettingsViewModel = viewModel()
+        val settingsState by settingsViewModel.state.collectAsStateWithLifecycle()
+
+        SettingsScreen(
+            state = settingsState,
+            onBack = { isSettingsOpen = false },
+            onToggle = settingsViewModel::setEnabled,
+            onDelete = settingsViewModel::delete,
+            onMove = settingsViewModel::move,
+            onAdd = settingsViewModel::add,
+            onWidgetTheme = settingsViewModel::setWidgetTheme,
+        )
+    } else {
+        val mainState by mainViewModel.state.collectAsStateWithLifecycle()
+
+        MainScreen(
+            state = mainState,
+            onRefresh = mainViewModel::refresh,
+            onOpenSettings = { isSettingsOpen = true },
+        )
+    }
+}

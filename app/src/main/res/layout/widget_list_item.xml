@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Строка сервера: название слева, справа колонки IPv4 и IPv6 — «пинг/до первого байта»; на 3 ячейках колонки
+     IPv6 нет. Ставит WidgetViews.bindServer -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="8dp">
+
+    <TextView
+        android:id="@+id/server_name"
+        android:layout_width="@dimen/widget_name_width"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/widget_dark_text"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/server_v4"
+        android:layout_width="@dimen/widget_column_width"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="end"
+        android:maxLines="1"
+        android:textColor="@color/widget_dark_accent"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/server_v6"
+        android:layout_width="@dimen/widget_column_width"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/widget_column_gap"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="end"
+        android:maxLines="1"
+        android:textColor="@color/widget_dark_accent"
+        android:textSize="15sp" />
+</LinearLayout>

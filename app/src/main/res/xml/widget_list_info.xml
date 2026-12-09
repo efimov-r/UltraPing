@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 UltraPing contributors
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+  -->
+
+<!-- minResizeWidth="200dp": не меньше 3 ячеек. Samsung сравнивает с реальной шириной ячеек — на Galaxy S24 Ultra это
+     2 ячейки ≈ 156 dp, 3 ≈ 245 dp (в настройках виджета он же сообщает 187 и 294). В 2 ячейки не помещаются шапка
+     с кнопкой и значения -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_list_description"
+    android:initialLayout="@layout/widget_list"
+    android:previewLayout="@layout/widget_list_preview"
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="200dp"
+    android:minResizeHeight="40dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="3"
+    android:targetCellHeight="3"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

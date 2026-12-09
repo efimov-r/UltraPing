@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 UltraPing contributors
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+  -->
+
+<!-- Только в отладочной сборке: вымышленный замер для скриншотов, см. DemoDataReceiver -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <receiver
+            android:name=".DemoDataReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="io.github.efimov_r.ultraping.DEMO" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Шапка виджета со списком: значок сети (Wi-Fi или мобильная), ключ VPN, флаг и IP; ниже страна и время замера;
+     справа кнопка «обновить».
+     Тексты без значений по умолчанию: лаунчер, собирая виджет заново (новая версия, смена размера), на миг
+     показывает макет как есть — пусть лучше пусто, чем чужая надпись. Высоту строк пустой TextView держит -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/network"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="4dp"
+                android:tint="@color/widget_dark_accent"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/vpn"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="@string/vpn_on"
+                android:src="@drawable/ic_vpn"
+                android:tint="@color/widget_dark_accent"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:textColor="@color/widget_dark_text"
+                android:textSize="17sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/details"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/widget_dark_text_secondary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <include layout="@layout/widget_refresh_button" />
+</LinearLayout>

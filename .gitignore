@@ -1,0 +1,14 @@
+/.gradle/
+/.idea/
+/.kotlin/
+/build/
+/app/build/
+/captures/
+/local.properties
+*.jks
+*.keystore
+/app/release/
+/CLAUDE.local.md
+/.claude/settings.local.json
+.DS_Store
+*.iml

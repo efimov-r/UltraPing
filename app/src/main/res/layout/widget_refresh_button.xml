@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Круглая кнопка «обновить» — единственное, что на виджете нажимается. Во время замера вместо значка индикатор.
+     Цвета темы ставит WidgetViews.bindFrame -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/refresh"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:layout_marginStart="12dp"
+    android:background="@drawable/widget_refresh_circle"
+    android:backgroundTint="@color/widget_dark_button"
+    android:contentDescription="@string/refresh">
+
+    <ImageView
+        android:id="@+id/refresh_icon"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_refresh"
+        android:tint="@color/widget_dark_accent" />
+
+    <ProgressBar
+        android:id="@+id/refresh_progress"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/widget_dark_accent"
+        android:visibility="gone" />
+</FrameLayout>

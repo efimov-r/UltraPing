@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 UltraPing contributors
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+  -->
+
+<resources>
+
+    <string name="app_name" translatable="false">UltraPing</string>
+
+    <!-- Главный экран -->
+    <string name="refresh">Refresh</string>
+    <string name="refreshing">Measuring…</string>
+    <string name="main_empty">Tap Refresh to measure ping</string>
+    <string name="ipv4" translatable="false">IPv4</string>
+    <string name="ipv6" translatable="false">IPv6</string>
+    <string name="ip_status_no_address">None</string>
+    <string name="ip_status_no_response">Not working: address assigned, no reply</string>
+    <string name="countries_differ">IPv4 and IPv6 countries differ</string>
+    <string name="network_wifi">Wi-Fi</string>
+    <string name="network_cellular">Mobile network</string>
+    <string name="network_other">Other network</string>
+    <string name="network_none">No network</string>
+    <string name="servers_title">Servers</string>
+    <string name="servers_empty">No servers enabled</string>
+    <string name="updated_at">Updated %1$s</string>
+    <string name="ping_timeout">no reply</string>
+    <string name="ping_dns_error">not resolved</string>
+    <string name="ping_lost">lost %1$d of %2$d</string>
+    <string name="ping_pair">%1$s/%2$s ms</string>
+    <string name="ping_pair_legend">ping / first byte</string>
+    <string name="vpn_on">Via VPN</string>
+    <string name="vpn_on_hint">Ping reaches only the VPN on the phone; first-byte time is accurate</string>
+
+    <!-- Настройки -->
+    <string name="settings">Settings</string>
+    <string name="add_server">Add server</string>
+    <string name="add_server_title">New server</string>
+    <string name="server_host">Address</string>
+    <string name="server_host_hint">example.com or 1.1.1.1</string>
+    <string name="server_name">Name</string>
+    <string name="server_name_hint">Optional, address by default</string>
+    <string name="delete_server_title">Delete server?</string>
+    <string name="delete_server_message">“%1$s” (%2$s) will be removed from the list</string>
+    <string name="delete_server_message_host">%1$s will be removed from the list</string>
+    <string name="error_host_empty">Enter an address</string>
+    <string name="error_host_invalid">Address must not contain spaces</string>
+    <string name="error_host_duplicate">This address is already in the list</string>
+
+    <!-- Виджет -->
+    <string name="widget_list_name">UltraPing: servers</string>
+    <string name="widget_list_description">IP address, country and ping of each server over IPv4 and IPv6. Refresh with the button on the widget</string>
+    <string name="widget_tap_to_refresh">Tap the button to refresh</string>
+    <string name="reorder">Drag to reorder</string>
+    <string name="widget_theme_light">Light</string>
+    <string name="widget_theme_sky">Sky</string>
+    <string name="widget_theme_slate">Slate</string>
+    <string name="widget_theme_emerald">Emerald</string>
+    <string name="widget_theme_dark">Dark</string>
+    <string name="widget_ip_unknown">IP unknown</string>
+    <!-- Состояние каналов в шапке виджета: «v4 ✓ v6 ✗» -->
+    <string name="widget_channels" translatable="false">v4 %1$s v6 %2$s</string>
+    <!-- Примеры данных для образца виджета в меню добавления; 203.0.113.7 — адрес из диапазона для документации -->
+    <string name="widget_preview_ip" translatable="false">🇩🇪 203.0.113.7</string>
+    <string name="widget_preview_list_details">Germany · 12:00 · v4 ✓ v6 ✓</string>
+    <string name="widget_preview_server_1" translatable="false">Google</string>
+    <string name="widget_preview_server_2" translatable="false">Cloudflare</string>
+    <string name="widget_preview_server_3" translatable="false">Yandex</string>
+    <string name="widget_preview_server_4" translatable="false">Google DNS</string>
+    <string name="widget_preview_server_5" translatable="false">GitHub</string>
+    <string name="widget_preview_value_1">18/41 ms</string>
+    <string name="widget_preview_value_2">9/22 ms</string>
+    <string name="widget_preview_value_3">96/205 ms</string>
+    <string name="widget_preview_value_4">21/47 ms</string>
+    <string name="widget_preview_value_5">54/118 ms</string>
+    <string name="notification_channel_refresh">Refresh from widget</string>
+    <string name="notification_refreshing">Measuring ping…</string>
+
+    <!-- Общее -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="delete">Delete</string>
+</resources>

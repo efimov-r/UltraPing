@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Тема окна: только фон до первого кадра Compose; цвета интерфейса — UltraPingTheme. -->
+    <style name="Theme.UltraPing" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ultraping_light_surface</item>
+        <item name="android:windowSplashScreenBackground">@color/ultraping_light_surface</item>
+    </style>
+</resources>

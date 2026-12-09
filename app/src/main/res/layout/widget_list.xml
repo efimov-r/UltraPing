@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Виджет со списком серверов. Один макет на все размеры, всё прижато к верху: шапка, подписи колонок и строки
+     серверов стоят на месте при любой ширине и высоте, меняется только число строк. На 3 ячейках колонки IPv6 нет.
+     Строки — widget_list_item, их и всё остальное ставит ListWidget; высоты частей — в ListWidget -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_dark"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="6dp">
+
+    <include layout="@layout/widget_list_header" />
+
+    <TextView
+        android:id="@+id/empty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:maxLines="1"
+        android:text="@string/servers_empty"
+        android:textColor="@color/widget_dark_text_secondary"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <include layout="@layout/widget_list_columns" />
+
+    <!-- Строки серверов: столько, сколько помещается по высоте, без прокрутки -->
+    <LinearLayout
+        android:id="@+id/rows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+</LinearLayout>

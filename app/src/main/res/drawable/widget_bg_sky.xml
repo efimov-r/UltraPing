@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Фон виджета, тема «Небо»: градиент сверху вниз. Скругление — как у системных виджетов -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:endColor="@color/widget_sky_background_end"
+        android:startColor="@color/widget_sky_background" />
+    <corners android:radius="@android:dimen/system_app_widget_background_radius" />
+</shape>

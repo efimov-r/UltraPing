@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~ Copyright (c) 2026 UltraPing contributors
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+  -->
+
+<resources>
+
+    <!-- Главный экран -->
+    <string name="refresh">Обновить</string>
+    <string name="refreshing">Измеряю…</string>
+    <string name="main_empty">Нажми «Обновить», чтобы измерить пинг</string>
+    <string name="ip_status_no_address">Нет</string>
+    <string name="ip_status_no_response">Не работает: адрес выдан, ответа нет</string>
+    <string name="countries_differ">Страны IPv4 и IPv6 разные</string>
+    <string name="network_wifi">Wi-Fi</string>
+    <string name="network_cellular">Мобильная сеть</string>
+    <string name="network_other">Другая сеть</string>
+    <string name="network_none">Нет сети</string>
+    <string name="servers_title">Серверы</string>
+    <string name="servers_empty">Нет включённых серверов</string>
+    <string name="updated_at">Обновлено %1$s</string>
+    <string name="ping_timeout">нет ответа</string>
+    <string name="ping_dns_error">имя не найдено</string>
+    <string name="ping_lost">потеряно %1$d из %2$d</string>
+    <string name="ping_pair">%1$s/%2$s мс</string>
+    <string name="ping_pair_legend">пинг / до первого байта</string>
+    <string name="vpn_on">Через VPN</string>
+    <string name="vpn_on_hint">Пинг — до VPN на телефоне, верно время до первого байта</string>
+
+    <!-- Настройки -->
+    <string name="settings">Настройки</string>
+    <string name="add_server">Добавить сервер</string>
+    <string name="add_server_title">Новый сервер</string>
+    <string name="server_host">Адрес</string>
+    <string name="server_host_hint">example.com или 1.1.1.1</string>
+    <string name="server_name">Название</string>
+    <string name="server_name_hint">Необязательно, по умолчанию — адрес</string>
+    <string name="delete_server_title">Удалить сервер?</string>
+    <string name="delete_server_message">«%1$s» (%2$s) пропадёт из списка</string>
+    <string name="delete_server_message_host">%1$s пропадёт из списка</string>
+    <string name="error_host_empty">Укажи адрес</string>
+    <string name="error_host_invalid">В адресе не должно быть пробелов</string>
+    <string name="error_host_duplicate">Такой адрес уже есть в списке</string>
+
+    <!-- Виджет -->
+    <string name="widget_list_name">UltraPing: серверы</string>
+    <string name="widget_list_description">IP-адрес, страна и пинг каждого сервера по IPv4 и IPv6. Обновление — кнопкой на виджете</string>
+    <string name="widget_tap_to_refresh">Нажми кнопку, чтобы обновить</string>
+    <string name="reorder">Перетащить</string>
+    <string name="widget_theme_light">Светлая</string>
+    <string name="widget_theme_sky">Небо</string>
+    <string name="widget_theme_slate">Сланцевая</string>
+    <string name="widget_theme_emerald">Изумрудная</string>
+    <string name="widget_theme_dark">Тёмная</string>
+    <string name="widget_ip_unknown">IP неизвестен</string>
+    <string name="widget_preview_list_details">Германия · 12:00 · v4 ✓ v6 ✓</string>
+    <string name="widget_preview_value_1">18/41 мс</string>
+    <string name="widget_preview_value_2">9/22 мс</string>
+    <string name="widget_preview_value_3">96/205 мс</string>
+    <string name="widget_preview_value_4">21/47 мс</string>
+    <string name="widget_preview_value_5">54/118 мс</string>
+    <string name="notification_channel_refresh">Обновление с виджета</string>
+    <string name="notification_refreshing">Измеряю пинг…</string>
+
+    <!-- Общее -->
+    <string name="back">Назад</string>
+    <string name="cancel">Отмена</string>
+    <string name="add">Добавить</string>
+    <string name="delete">Удалить</string>
+</resources>
