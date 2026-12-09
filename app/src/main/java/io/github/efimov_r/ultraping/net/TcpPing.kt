@@ -12,27 +12,28 @@ import java.net.InetSocketAddress
 import java.net.Socket
 import java.security.SecureRandom
 
-// Попытка по TCP 443: время установки соединения и время до первого байта от сервера. После соединения уходит начало
-// TLS-рукопожатия (ClientHello), сервер отвечает через один обмен пакетами. VPN на телефоне (RethinkDNS и подобные)
-// подтверждает соединение сам, поэтому честное под VPN только время до первого байта: его даёт лишь настоящий сервер
+// Попытка по TCP: время установки соединения и время до первого байта от сервера. На порту 443 после соединения уходит
+// начало TLS-рукопожатия (ClientHello), сервер отвечает через один обмен пакетами. На другом порту не отправляется
+// ничего: первый байт придёт, только если сервер говорит первым (SSH, SMTP, FTP). Чужой протокол SSH-серверу — ошибка
+// в логе, и fail2ban мог бы забанить телефон. VPN на телефоне (RethinkDNS и подобные) подтверждает соединение сам,
+// поэтому честное под VPN только время до первого байта: его даёт лишь настоящий сервер
 object TcpPing {
-
-    const val PORT = 443
 
     // connectMs — от начала до соединения; firstByteMs — от начала до первого байта ответа, null — ответа нет
     data class Attempt(val connectMs: Long, val firstByteMs: Long?)
 
+    private const val TLS_PORT = 443
     private const val CONNECT_TIMEOUT_MS = 1000
     private const val FIRST_BYTE_TIMEOUT_MS = 2000
 
     // null — не соединилось за отведённое время или срок замера уже вышел
-    fun attempt(address: InetAddress, serverName: String?, deadline: Deadline): Attempt? = Socket().use { s ->
+    fun attempt(address: InetAddress, port: Int, serverName: String?, deadline: Deadline): Attempt? = Socket().use { s ->
         val connectTimeout = deadline.timeout(CONNECT_TIMEOUT_MS)
         if (connectTimeout == 0) return null
 
         val start = System.nanoTime()
         try {
-            s.connect(InetSocketAddress(address, PORT), connectTimeout)
+            s.connect(InetSocketAddress(address, port), connectTimeout)
         } catch (ex: IOException) {
             return null
         }
@@ -44,9 +45,11 @@ object TcpPing {
         val firstByteMs = try {
             s.tcpNoDelay = true
             s.soTimeout = readTimeout
-            s.getOutputStream().apply {
-                write(clientHello(serverName))
-                flush()
+            if (port == TLS_PORT) {
+                s.getOutputStream().apply {
+                    write(clientHello(serverName))
+                    flush()
+                }
             }
             if (s.getInputStream().read() >= 0) elapsedMs(start) else null // -1 — соединение закрыли без ответа
         } catch (ex: IOException) {

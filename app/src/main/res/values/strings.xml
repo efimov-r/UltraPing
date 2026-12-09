@@ -5,6 +5,7 @@
   ~ SPDX-License-Identifier: GPL-3.0-or-later
   -->
 
+<!-- Texts without the imperative mood: they describe a state, not give commands -->
 <resources>
 
     <string name="app_name" translatable="false">UltraPing</string>
@@ -12,7 +13,7 @@
     <!-- Главный экран -->
     <string name="refresh">Refresh</string>
     <string name="refreshing">Measuring…</string>
-    <string name="main_empty">Tap Refresh to measure ping</string>
+    <string name="main_empty">No measurements yet</string>
     <string name="ipv4" translatable="false">IPv4</string>
     <string name="ipv6" translatable="false">IPv6</string>
     <string name="ip_status_no_address">None</string>
@@ -38,21 +39,22 @@
     <string name="add_server">Add server</string>
     <string name="add_server_title">New server</string>
     <string name="server_host">Address</string>
-    <string name="server_host_hint">example.com or 1.1.1.1</string>
+    <string name="server_host_hint">example.com, 1.1.1.1 or host:22</string>
     <string name="server_name">Name</string>
     <string name="server_name_hint">Optional, address by default</string>
     <string name="delete_server_title">Delete server?</string>
     <string name="delete_server_message">“%1$s” (%2$s) will be removed from the list</string>
     <string name="delete_server_message_host">%1$s will be removed from the list</string>
-    <string name="error_host_empty">Enter an address</string>
+    <string name="error_host_empty">No address</string>
     <string name="error_host_invalid">Address must not contain spaces</string>
     <string name="error_host_duplicate">This address is already in the list</string>
+    <string name="error_port_invalid">Port is a number from 1 to 65535</string>
 
     <!-- Виджет -->
     <string name="widget_list_name">UltraPing: servers</string>
-    <string name="widget_list_description">IP address, country and ping of each server over IPv4 and IPv6. Refresh with the button on the widget</string>
-    <string name="widget_tap_to_refresh">Tap the button to refresh</string>
-    <string name="reorder">Drag to reorder</string>
+    <string name="widget_list_description">IP address, country and ping of each server over IPv4 and IPv6. Refreshed by the button on the widget</string>
+    <string name="widget_tap_to_refresh">No measurements yet</string>
+    <string name="reorder">Reorder</string>
     <string name="widget_theme_light">Light</string>
     <string name="widget_theme_sky">Sky</string>
     <string name="widget_theme_slate">Slate</string>

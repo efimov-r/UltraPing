@@ -9,6 +9,7 @@ import io.github.efimov_r.ultraping.data.ChannelPing
 import io.github.efimov_r.ultraping.data.PingMethod
 import io.github.efimov_r.ultraping.data.PingResult
 import io.github.efimov_r.ultraping.data.Server
+import io.github.efimov_r.ultraping.data.ServerAddress
 import io.github.efimov_r.ultraping.util.ULog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -26,21 +27,30 @@ object PingUtil {
 
     // Сервер по обоим каналам сразу: первый IPv4-адрес и первый IPv6-адрес из DNS. useV6 = false — у сети нет
     // IPv6-адреса, по IPv6 не меряем: ответа всё равно не будет. IPv4 — всегда: в сетях только на IPv6 он идёт
-    // через NAT64, своего адреса у сети нет. Всё — в пределах срока deadline
+    // через NAT64, своего адреса у сети нет. Порт TCP — из адреса сервера («host:22»), нет — 443. Всё — в пределах
+    // срока deadline
     suspend fun ping(server: Server, isVpn: Boolean, useV6: Boolean, deadline: Deadline): PingResult = withContext(Dispatchers.IO) {
-        val addresses = deadline.within { InetAddress.getAllByName(server.host).toList() }.orEmpty()
+        val target = ServerAddress.parse(server.host) ?: ServerAddress(server.host, null)
+        val addresses = deadline.within { InetAddress.getAllByName(target.host).toList() }.orEmpty()
         if (addresses.isEmpty()) ULog.w("${server.host}: имя не разрешилось за отведённое время")
 
-        val v4 = addresses.firstOrNull { it is Inet4Address }?.let { a -> async { measure(server, a, isVpn, deadline) } }
-        val v6 = addresses.firstOrNull { it is Inet6Address && useV6 }?.let { a -> async { measure(server, a, isVpn, deadline) } }
+        val v4 = addresses.firstOrNull { it is Inet4Address }?.let { a -> async { measure(server, target, a, isVpn, deadline) } }
+        val v6 = addresses.firstOrNull { it is Inet6Address && useV6 }?.let { a -> async { measure(server, target, a, isVpn, deadline) } }
         PingResult(server.id, server.name, server.host, v4?.await(), v6?.await())
     }
 
     // Пинг — COUNT запросов ICMP; ни одного ответа, ICMP запрещён или включён VPN (туннель его не пропускает) — время
-    // соединения TCP 443. Время до первого байта — всегда, по тем же попыткам TCP. ICMP и TCP идут одновременно
-    private suspend fun measure(server: Server, address: InetAddress, isVpn: Boolean, deadline: Deadline): ChannelPing = coroutineScope {
+    // соединения TCP. Время до первого байта — всегда, по тем же попыткам TCP. ICMP и TCP идут одновременно
+    private suspend fun measure(
+        server: Server,
+        target: ServerAddress,
+        address: InetAddress,
+        isVpn: Boolean,
+        deadline: Deadline,
+    ): ChannelPing = coroutineScope {
+        val serverName = target.host.takeUnless(::isIpLiteral)
         val icmpAsync = async { if (isVpn) null else icmp(server, address, deadline) }
-        val tcpAsync = async { List(COUNT) { TcpPing.attempt(address, server.host.takeUnless(::isIpLiteral), deadline) } }
+        val tcpAsync = async { List(COUNT) { TcpPing.attempt(address, target.tcpPort, serverName, deadline) } }
         val icmp = icmpAsync.await()
         val tcp = tcpAsync.await()
 

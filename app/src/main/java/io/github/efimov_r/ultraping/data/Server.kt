@@ -8,7 +8,7 @@ package io.github.efimov_r.ultraping.data
 data class Server(
     val id: String,
     val name: String,
-    val host: String, // имя или IP-адрес
+    val host: String, // имя или IP-адрес, через двоеточие — порт: разбирает ServerAddress
     val isEnabled: Boolean = true,
     val isPreset: Boolean = false,
 )

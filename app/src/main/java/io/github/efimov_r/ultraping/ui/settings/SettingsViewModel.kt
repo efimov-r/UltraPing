@@ -11,6 +11,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.efimov_r.ultraping.R
 import io.github.efimov_r.ultraping.data.Server
+import io.github.efimov_r.ultraping.data.ServerAddress
 import io.github.efimov_r.ultraping.data.UltraStore
 import io.github.efimov_r.ultraping.data.WidgetTheme
 import io.github.efimov_r.ultraping.util.ULog
@@ -49,9 +50,12 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     // Ошибка для поля адреса или null — сервер добавлен
     @StringRes
     fun add(name: String, hostInput: String): Int? {
-        val host = normalizeHost(hostInput)
-        if (host.isEmpty()) return R.string.error_host_empty
-        if (host.any { it.isWhitespace() }) return R.string.error_host_invalid
+        val input = normalizeHost(hostInput)
+        if (input.isEmpty()) return R.string.error_host_empty
+        if (input.any { it.isWhitespace() }) return R.string.error_host_invalid
+        val address = ServerAddress.parse(input) ?: return R.string.error_port_invalid
+        if (address.host.isEmpty()) return R.string.error_host_empty
+        val host = address.toString()
         if (state.value.servers.any { it.host.equals(host, ignoreCase = true) }) return R.string.error_host_duplicate
 
         val server = Server(id = "custom_${UUID.randomUUID()}", name = name.trim().ifEmpty { host }, host = host)
@@ -80,12 +84,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    // Из вставленной ссылки — только хост: https://example.com/path → example.com, [::1] → ::1
+    // Из вставленной ссылки — только хост и порт: https://example.com:8443/path → example.com:8443
     private fun normalizeHost(input: String): String = input.trim()
         .substringAfter("://")
         .substringBefore('/')
-        .removePrefix("[")
-        .removeSuffix("]")
 }
 
 data class SettingsUiState(
