@@ -7,6 +7,7 @@ package io.github.efimov_r.ultraping.ui.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,7 +30,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -37,6 +37,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -67,7 +68,6 @@ import io.github.efimov_r.ultraping.data.PRESET_SERVERS
 import io.github.efimov_r.ultraping.data.Server
 import io.github.efimov_r.ultraping.data.WidgetTheme
 import io.github.efimov_r.ultraping.ui.compose.UltraFilledTonalButton
-import io.github.efimov_r.ultraping.ui.compose.UltraIconButton
 import io.github.efimov_r.ultraping.ui.compose.UltraTopBar
 import io.github.efimov_r.ultraping.ui.theme.ULTRA_ICON_BUTTON_INSET
 import io.github.efimov_r.ultraping.ui.theme.ULTRA_ICON_TEXT_GAP
@@ -78,7 +78,8 @@ import io.github.efimov_r.ultraping.ui.theme.ULTRA_SECTION_GAP
 import io.github.efimov_r.ultraping.ui.theme.ULTRA_SIDE_PADDING
 import io.github.efimov_r.ultraping.ui.theme.UltraPingTheme
 
-private val ICON_BUTTON_SIZE = 48.dp // кнопка-значок M3: ручка и «изменить» занимают столько же
+private val ICON_BUTTON_SIZE = 48.dp // кнопка-значок M3: ручка занимает столько же
+private val ZONE_DIVIDER_HEIGHT = 32.dp // черта между текстом строки сервера и переключателем
 
 private val THEME_GAP = 8.dp
 private val THEME_SWATCH_HEIGHT = 64.dp
@@ -94,7 +95,7 @@ private const val THEMES_KEY = "themes"
 private const val DIVIDER_KEY = "divider"
 
 // Настройки: сверху темы виджетов, под чертой — серверы. Порядок серверов меняется перетаскиванием за ручку слева,
-// карандаш открывает окно сервера: адрес, название, удаление
+// нажатие на сервер открывает его окно: адрес, название, удаление
 @Composable
 fun SettingsScreen(
     state: SettingsUiState,
@@ -299,7 +300,8 @@ private fun ThemeSwatch(
     }
 }
 
-// Ручка | название и адрес | «изменить» | переключатель. Нажатие на текст — то же, что на переключатель
+// Ручка | название и адрес — открывают окно сервера | черта | переключатель. Две зоны, как у пунктов системных
+// настроек Android («Wi-Fi», «Bluetooth»): черта показывает, что у строки две разные кнопки
 @Composable
 private fun ServerRow(
     server: Server,
@@ -328,33 +330,30 @@ private fun ServerRow(
             )
         }
 
-        Row(
+        Column(
             modifier = Modifier
                 .weight(1f)
                 .heightIn(min = ULTRA_ROW_MIN_HEIGHT)
-                .toggleable(value = server.isEnabled, role = Role.Switch, onValueChange = onToggle)
-                .padding(start = ULTRA_ICON_TEXT_GAP - ULTRA_ICON_BUTTON_INSET, top = ULTRA_ROW_VERTICAL_PADDING, bottom = ULTRA_ROW_VERTICAL_PADDING),
-            verticalAlignment = Alignment.CenterVertically,
+                .clickable(onClickLabel = stringResource(R.string.edit), role = Role.Button, onClick = onEdit)
+                .padding(
+                    start = ULTRA_ICON_TEXT_GAP - ULTRA_ICON_BUTTON_INSET,
+                    end = ULTRA_ICON_TEXT_GAP,
+                    top = ULTRA_ROW_VERTICAL_PADDING,
+                    bottom = ULTRA_ROW_VERTICAL_PADDING,
+                ),
+            verticalArrangement = Arrangement.Center,
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(text = server.name, style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    text = server.host,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Spacer(Modifier.width(ULTRA_ICON_TEXT_GAP - ULTRA_ICON_BUTTON_INSET))
-            UltraIconButton(onClick = onEdit) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_edit),
-                    contentDescription = stringResource(R.string.edit),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Spacer(Modifier.width(ULTRA_ICON_TEXT_GAP - ULTRA_ICON_BUTTON_INSET))
-            Switch(checked = server.isEnabled, onCheckedChange = null)
+            Text(text = server.name, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = server.host,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
+
+        VerticalDivider(modifier = Modifier.height(ZONE_DIVIDER_HEIGHT), color = MaterialTheme.colorScheme.outlineVariant)
+        Spacer(Modifier.width(ULTRA_ICON_TEXT_GAP))
+        Switch(checked = server.isEnabled, onCheckedChange = onToggle)
     }
 }
 
