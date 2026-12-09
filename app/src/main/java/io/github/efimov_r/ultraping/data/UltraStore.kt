@@ -65,6 +65,14 @@ object UltraStore {
         context.dataStore.edit { p -> p[SNAPSHOT] = snapshotToJson(snapshot) }
     }
 
+    // Убрать из последнего замера результат сервера: у него сменился адрес, старые цифры к новому не относятся
+    suspend fun dropResult(context: Context, serverId: String) {
+        context.dataStore.edit { p ->
+            val snapshot = p[SNAPSHOT]?.let(::parseSnapshot) ?: return@edit
+            p[SNAPSHOT] = snapshotToJson(snapshot.copy(results = snapshot.results.filterNot { it.serverId == serverId }))
+        }
+    }
+
     private fun serversToJson(servers: List<Server>): String {
         val array = JSONArray()
         servers.forEach { s ->
@@ -74,12 +82,12 @@ object UltraStore {
                     .put("name", s.name)
                     .put("host", s.host)
                     .put("isEnabled", s.isEnabled)
-                    .put("isPreset", s.isPreset)
             )
         }
         return array.toString()
     }
 
+    // Поле isPreset из старых версий не читается: стандартные серверы теперь такие же, как свои
     private fun parseServers(json: String): List<Server>? = runCatching {
         val array = JSONArray(json)
         List(array.length()) { i ->
@@ -89,7 +97,6 @@ object UltraStore {
                 name = o.getString("name"),
                 host = o.getString("host"),
                 isEnabled = o.getBoolean("isEnabled"),
-                isPreset = o.getBoolean("isPreset"),
             )
         }
     }.getOrElse { ex ->

@@ -10,15 +10,15 @@ data class Server(
     val name: String,
     val host: String, // имя или IP-адрес, через двоеточие — порт: разбирает ServerAddress
     val isEnabled: Boolean = true,
-    val isPreset: Boolean = false,
 )
 
-// Список при первом запуске; свои серверы добавляются в настройках
+// Список при первом запуске. Дальше он целиком в руках пользователя: стандартные серверы меняются и удаляются,
+// как и свои
 val PRESET_SERVERS = listOf(
-    Server("yandex", "Yandex", "ya.ru", isPreset = true),
-    Server("yandex_dns", "Yandex DNS", "77.88.8.8", isPreset = true),
-    Server("google", "Google", "google.com", isPreset = true),
-    Server("google_dns", "Google DNS", "8.8.8.8", isPreset = true),
-    Server("cloudflare", "Cloudflare", "1.1.1.1", isPreset = true),
-    Server("github", "GitHub", "github.com", isPreset = true),
+    Server("yandex", "Yandex", "ya.ru"),
+    Server("yandex_dns", "Yandex DNS", "77.88.8.8"),
+    Server("google", "Google", "google.com"),
+    Server("google_dns", "Google DNS", "8.8.8.8"),
+    Server("cloudflare", "Cloudflare", "1.1.1.1"),
+    Server("github", "GitHub", "github.com"),
 )

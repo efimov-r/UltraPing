@@ -36,7 +36,7 @@ fun UltraPingRoot() {
             onToggle = settingsViewModel::setEnabled,
             onDelete = settingsViewModel::delete,
             onMove = settingsViewModel::move,
-            onAdd = settingsViewModel::add,
+            onSave = settingsViewModel::save,
             onWidgetTheme = settingsViewModel::setWidgetTheme,
         )
     } else {

@@ -78,7 +78,7 @@ import io.github.efimov_r.ultraping.ui.theme.ULTRA_SECTION_GAP
 import io.github.efimov_r.ultraping.ui.theme.ULTRA_SIDE_PADDING
 import io.github.efimov_r.ultraping.ui.theme.UltraPingTheme
 
-private val ICON_BUTTON_SIZE = 48.dp // кнопка-значок M3: ручка и «удалить» занимают столько же
+private val ICON_BUTTON_SIZE = 48.dp // кнопка-значок M3: ручка и «изменить» занимают столько же
 
 private val THEME_GAP = 8.dp
 private val THEME_SWATCH_HEIGHT = 64.dp
@@ -93,7 +93,8 @@ private const val DRAGGED_Z_INDEX = 1f
 private const val THEMES_KEY = "themes"
 private const val DIVIDER_KEY = "divider"
 
-// Настройки: сверху темы виджетов, под чертой — серверы. Порядок серверов меняется перетаскиванием за ручку слева
+// Настройки: сверху темы виджетов, под чертой — серверы. Порядок серверов меняется перетаскиванием за ручку слева,
+// карандаш открывает окно сервера: адрес, название, удаление
 @Composable
 fun SettingsScreen(
     state: SettingsUiState,
@@ -101,11 +102,11 @@ fun SettingsScreen(
     onToggle: (id: String, isEnabled: Boolean) -> Unit,
     onDelete: (id: String) -> Unit,
     onMove: (ids: List<String>) -> Unit,
-    onAdd: (name: String, host: String) -> Int?,
+    onSave: (id: String?, name: String, host: String) -> Int?,
     onWidgetTheme: (WidgetTheme) -> Unit,
 ) {
     var isAddOpen by rememberSaveable { mutableStateOf(false) }
-    var deleteId by rememberSaveable { mutableStateOf<String?>(null) } // сервер, удаление которого подтверждают
+    var editId by rememberSaveable { mutableStateOf<String?>(null) } // сервер в открытом окне
 
     // Перетаскивание: пока палец на ручке, порядок — локальный; отпустил — сохраняется. Локальный порядок держится,
     // пока сохранённый не придёт из UltraStore, иначе строки на миг вернутся на старые места
@@ -178,7 +179,7 @@ fun SettingsScreen(
                 ServerRow(
                     server = s,
                     onToggle = { v -> onToggle(s.id, v) },
-                    onDelete = { deleteId = s.id },
+                    onEdit = { editId = s.id },
                     handleModifier = Modifier.pointerInput(s.id) {
                         detectVerticalDragGestures(
                             onDragStart = { startDrag(s.id) },
@@ -216,14 +217,20 @@ fun SettingsScreen(
     }
 
     if (isAddOpen) {
-        AddServerDialog(onAdd = onAdd, onDismiss = { isAddOpen = false })
+        ServerDialog(
+            server = null,
+            onSave = { name, host -> onSave(null, name, host) },
+            onDelete = {},
+            onDismiss = { isAddOpen = false },
+        )
     }
 
-    state.servers.firstOrNull { it.id == deleteId }?.let { server ->
-        DeleteServerDialog(
+    state.servers.firstOrNull { it.id == editId }?.let { server ->
+        ServerDialog(
             server = server,
-            onConfirm = { onDelete(server.id) },
-            onDismiss = { deleteId = null },
+            onSave = { name, host -> onSave(server.id, name, host) },
+            onDelete = { onDelete(server.id) },
+            onDismiss = { editId = null },
         )
     }
 }
@@ -292,13 +299,12 @@ private fun ThemeSwatch(
     }
 }
 
-// Ручка | название и адрес | «удалить» (только у своих серверов) | переключатель.
-// Нажатие на текст — то же, что на переключатель
+// Ручка | название и адрес | «изменить» | переключатель. Нажатие на текст — то же, что на переключатель
 @Composable
 private fun ServerRow(
     server: Server,
     onToggle: (Boolean) -> Unit,
-    onDelete: () -> Unit,
+    onEdit: () -> Unit,
     handleModifier: Modifier,
     modifier: Modifier = Modifier,
 ) {
@@ -338,19 +344,15 @@ private fun ServerRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            if (server.isPreset) {
-                Spacer(Modifier.width(ULTRA_ICON_TEXT_GAP))
-            } else {
-                Spacer(Modifier.width(ULTRA_ICON_TEXT_GAP - ULTRA_ICON_BUTTON_INSET))
-                UltraIconButton(onClick = onDelete) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_delete),
-                        contentDescription = stringResource(R.string.delete),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Spacer(Modifier.width(ULTRA_ICON_TEXT_GAP - ULTRA_ICON_BUTTON_INSET))
+            Spacer(Modifier.width(ULTRA_ICON_TEXT_GAP - ULTRA_ICON_BUTTON_INSET))
+            UltraIconButton(onClick = onEdit) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_edit),
+                    contentDescription = stringResource(R.string.edit),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
+            Spacer(Modifier.width(ULTRA_ICON_TEXT_GAP - ULTRA_ICON_BUTTON_INSET))
             Switch(checked = server.isEnabled, onCheckedChange = null)
         }
     }
@@ -369,7 +371,7 @@ private fun SettingsScreenPreview() {
             onToggle = { _, _ -> },
             onDelete = {},
             onMove = {},
-            onAdd = { _, _ -> null },
+            onSave = { _, _, _ -> null },
             onWidgetTheme = {},
         )
     }

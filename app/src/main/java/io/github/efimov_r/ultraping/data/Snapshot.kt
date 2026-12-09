@@ -24,10 +24,16 @@ enum class NetworkType {
     NONE, // сети нет: Wi-Fi выключен, мобильной сети нет
 }
 
-// Результаты в порядке списка серверов из настроек: порядок меняют после замера. Сервера уже нет — в конец
-fun Snapshot.orderedBy(servers: List<Server>): Snapshot {
-    val index = servers.withIndex().associate { (i, s) -> s.id to i }
-    return copy(results = results.sortedBy { r -> index[r.serverId] ?: Int.MAX_VALUE })
+// Замер по текущему списку серверов из настроек: порядок и названия — оттуда (их меняют и после замера), результатов
+// удалённых серверов нет
+fun Snapshot.forServers(servers: List<Server>): Snapshot {
+    val byId = servers.withIndex().associate { (i, s) -> s.id to (i to s) }
+    return copy(
+        results = results
+            .mapNotNull { r -> byId[r.serverId]?.let { (i, s) -> i to r.copy(name = s.name) } }
+            .sortedBy { (i, _) -> i }
+            .map { (_, r) -> r },
+    )
 }
 
 // Страны по IPv4 и IPv6 разные — оба известны и не совпадают

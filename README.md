@@ -23,7 +23,8 @@
   верным считается время до первого байта, цвета считаются по нему.
 - **Сеть замера:** значок Wi-Fi или мобильной сети. Если Wi-Fi подключён, но медленный и трафик ушёл в мобильную
   сеть, — видно сразу. Сети нет — «Нет сети».
-- **Свои серверы:** добавление, выключение, удаление, порядок — перетаскиванием. Порт TCP задаётся в адресе
+- **Список серверов целиком свой:** добавление, выключение, порядок — перетаскиванием; карандаш у любого сервера,
+  в том числе стандартного, открывает адрес, название и удаление с подтверждением. Порт TCP задаётся в адресе
   через двоеточие, по умолчанию — 443.
 - **Виджет** 3 или 4 ячейки в ширину, 1 и больше в высоту; серверов показывает столько, сколько помещается.
   На 4 ячейках — колонки IPv4 и IPv6, на 3 — только IPv4. Обновление — кнопкой на виджете, остальное
@@ -72,7 +73,7 @@
 
 | Что | Лицензия |
 |---|---|
-| Значки [Material Icons](https://github.com/google/material-design-icons) (Google): refresh, settings, arrow_back, add, delete, drag_indicator, vpn_key, wifi, signal_cellular_alt — в `app/src/main/res/drawable/ic_*.xml` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| Значки [Material Icons](https://github.com/google/material-design-icons) (Google): refresh, settings, arrow_back, add, delete, edit, drag_indicator, vpn_key, wifi, signal_cellular_alt — в `app/src/main/res/drawable/ic_*.xml` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | Библиотеки AndroidX (Compose, Lifecycle, DataStore, Core) и kotlinx.coroutines | Apache License 2.0 |
 
 Apache License 2.0 совместима с GPL-3.0. Значок приложения нарисован для проекта.

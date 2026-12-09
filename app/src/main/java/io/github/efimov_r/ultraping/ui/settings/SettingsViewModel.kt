@@ -35,8 +35,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         update { servers -> servers.map { s -> if (s.id == id) s.copy(isEnabled = isEnabled) else s } }
     }
 
+    // Результат удалённого сервера пропадает и из замера на виджете: тот показывает только серверы из списка
     fun delete(id: String) {
-        update { servers -> servers.filterNot { it.id == id } }
+        update(redrawWidgets = true) { servers -> servers.filterNot { it.id == id } }
     }
 
     // Новый порядок после перетаскивания. Серверы, которых нет в ids (добавлены за время перетаскивания), — в конец
@@ -47,20 +48,37 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    // Ошибка для поля адреса или null — сервер добавлен
+    // Новый сервер (id = null) или изменённый. Ошибка для поля адреса или null — сохранено. Пустое название — адрес.
+    // У изменённого сменился адрес — его результат из последнего замера убирается: цифры были для старого адреса
     @StringRes
-    fun add(name: String, hostInput: String): Int? {
+    fun save(id: String?, name: String, hostInput: String): Int? {
         val input = normalizeHost(hostInput)
         if (input.isEmpty()) return R.string.error_host_empty
         if (input.any { it.isWhitespace() }) return R.string.error_host_invalid
         val address = ServerAddress.parse(input) ?: return R.string.error_port_invalid
         if (address.host.isEmpty()) return R.string.error_host_empty
         val host = address.toString()
-        if (state.value.servers.any { it.host.equals(host, ignoreCase = true) }) return R.string.error_host_duplicate
+        if (state.value.servers.any { it.id != id && it.host.equals(host, ignoreCase = true) }) return R.string.error_host_duplicate
 
-        val server = Server(id = "custom_${UUID.randomUUID()}", name = name.trim().ifEmpty { host }, host = host)
-        update { servers -> servers + server }
-        ULog.i("Добавлен сервер $host")
+        val finalName = name.trim().ifEmpty { host }
+        if (id == null) {
+            val server = Server(id = "custom_${UUID.randomUUID()}", name = finalName, host = host)
+            update { servers -> servers + server }
+            ULog.i("Добавлен сервер $host")
+            return null
+        }
+
+        val isHostChanged = state.value.servers.firstOrNull { it.id == id }?.host != host
+        val app = getApplication<Application>()
+        viewModelScope.launch {
+            runCatching {
+                UltraStore.updateServers(app) { servers -> servers.map { s -> if (s.id == id) s.copy(name = finalName, host = host) else s } }
+                if (isHostChanged) UltraStore.dropResult(app, id)
+            }
+                .onSuccess { WidgetUtil.updateAllCatching(app) } // название и результат на виджете — сразу
+                .onFailure { ex -> ULog.e("Сервер не сохранён", ex) }
+        }
+        ULog.i("Изменён сервер $host")
         return null
     }
 
@@ -74,7 +92,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    // redrawWidgets: виджеты показывают серверы в порядке списка — после перестановки перерисовать
+    // redrawWidgets: изменение видно на виджете (порядок, удаление) — перерисовать
     private fun update(redrawWidgets: Boolean = false, transform: (List<Server>) -> List<Server>) {
         val app = getApplication<Application>()
         viewModelScope.launch {

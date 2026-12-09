@@ -11,7 +11,7 @@ import android.content.Context
 import io.github.efimov_r.ultraping.data.Snapshot
 import io.github.efimov_r.ultraping.data.UltraStore
 import io.github.efimov_r.ultraping.data.WidgetTheme
-import io.github.efimov_r.ultraping.data.orderedBy
+import io.github.efimov_r.ultraping.data.forServers
 import io.github.efimov_r.ultraping.util.ULog
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -36,7 +36,7 @@ object WidgetUtil {
         UltraStore.widgetTheme(context),
     ) { snapshot, servers, started, theme ->
         WidgetState(
-            snapshot = snapshot?.orderedBy(servers),
+            snapshot = snapshot?.forServers(servers),
             isRefreshing = started != null && System.currentTimeMillis() - started < REFRESH_STALE_MILLIS,
             theme = theme,
         )

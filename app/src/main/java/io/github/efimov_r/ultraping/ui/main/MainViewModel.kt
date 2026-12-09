@@ -10,7 +10,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.efimov_r.ultraping.data.Snapshot
 import io.github.efimov_r.ultraping.data.UltraStore
-import io.github.efimov_r.ultraping.data.orderedBy
+import io.github.efimov_r.ultraping.data.forServers
 import io.github.efimov_r.ultraping.usecases.RefreshUseCase
 import io.github.efimov_r.ultraping.util.ULog
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,7 +30,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         UltraStore.servers(application),
         _isRefreshing,
     ) { snapshot, servers, isRefreshing ->
-        MainUiState(snapshot = snapshot?.orderedBy(servers), isRefreshing = isRefreshing, isLoaded = true)
+        MainUiState(snapshot = snapshot?.forServers(servers), isRefreshing = isRefreshing, isLoaded = true)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MainUiState())
 
     fun refresh() {
