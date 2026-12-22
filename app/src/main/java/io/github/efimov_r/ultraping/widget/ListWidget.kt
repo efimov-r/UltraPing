@@ -22,12 +22,12 @@ import kotlin.math.max
 // Лаунчеру — по варианту на каждое число строк 1…MAX_ROWS и каждую ширину, он сам берёт наибольший подходящий,
 // в том числе при изменении размера. Макет у всех вариантов один, всё прижато к верху — при смене размера ничего
 // не сдвигается, меняется только число строк и колонка IPv6:
-// - 3 ячейки (уже WIDE_WIDTH) — только IPv4; 4 ячейки — колонки IPv4 и IPv6
+// - от WIDE_WIDTH (обычно 3 ячейки и больше) — колонки IPv4 и IPv6; уже — только IPv4
 object ListWidget {
 
     private const val MIN_WIDTH = 200f // minResizeWidth из widget_list_info
     private const val MIN_HEIGHT = 40f // minResizeHeight из widget_list_info: одна строка — при любой высоте
-    private const val WIDE_WIDTH = 300f // две колонки по 96 dp и название — 4 ячейки на обычном телефоне
+    private const val WIDE_WIDTH = 260f // отступы, две колонки по 84 dp и хотя бы 56 dp названию; 3 ячейки на S24 Ultra — 294
     private const val MAX_ROWS = 8 // вариантов в карте размеров не больше 16: по 8 на ширину
 
     // Высоты частей макета в dp — как в widget_list; текст растёт с масштабом шрифта
