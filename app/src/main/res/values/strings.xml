@@ -79,7 +79,7 @@
     <string name="limit_power_save">Power saving mode is on</string>
     <string name="limit_power_save_hint">Checks may be late or have no network. The switch on the settings page turns the mode off</string>
     <string name="limit_data_saver">Data saver blocks the network</string>
-    <string name="limit_data_saver_hint">No background network on mobile data. The switch next to UltraPing on the settings page allows it</string>
+    <string name="limit_data_saver_hint">No background network on mobile data. The data saver switch on the UltraPing settings page allows it</string>
     <string name="limit_samsung_hint">Samsung also has a list of sleeping apps: Settings → Battery → Background usage limits. UltraPing should not be in it</string>
     <string name="limit_open">Open settings</string>
     <string name="checks_interval">Check interval</string>

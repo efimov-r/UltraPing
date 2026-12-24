@@ -11,8 +11,8 @@ import android.content.Intent
 import android.os.Bundle
 import io.github.efimov_r.ultraping.MainActivity
 
-// «Настройки» в меню долгого нажатия на виджет. Лаунчер открывает активность настройки в своей задаче, поэтому
-// MainActivity запускается отсюда — тем же Intent, что и с иконки: открытое приложение просто выходит на экран
+// «Настройки» в меню долгого нажатия на виджет. Лаунчер открывает активность настройки в своей или в отдельной задаче,
+// поэтому MainActivity запускается отсюда — тем же Intent, что и с иконки: открытое приложение просто выходит на экран
 class WidgetSettingsActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {

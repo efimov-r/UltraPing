@@ -75,7 +75,7 @@
     <string name="limit_power_save">Включён режим энергосбережения</string>
     <string name="limit_power_save_hint">Проверки могут опаздывать или оставаться без сети. Выключает режим переключатель на странице настроек</string>
     <string name="limit_data_saver">Экономия трафика закрывает сеть</string>
-    <string name="limit_data_saver_hint">В фоне нет доступа к мобильной сети. Разрешает его переключатель рядом с UltraPing на странице настроек</string>
+    <string name="limit_data_saver_hint">В фоне нет доступа к мобильной сети. Разрешает его переключатель про экономию трафика на странице настроек UltraPing</string>
     <string name="limit_samsung_hint">У Samsung есть ещё список спящих приложений: Настройки → Батарея → Ограничения в фоновом режиме. UltraPing в нём быть не должно</string>
     <string name="limit_open">Открыть настройки</string>
     <string name="checks_interval">Интервал проверки</string>

@@ -32,11 +32,13 @@
             </intent-filter>
         </activity>
 
-        <!-- «Настройки» в меню долгого нажатия на виджет: открывает MainActivity и сразу закрывается -->
+        <!-- «Настройки» в меню долгого нажатия на виджет: открывает MainActivity и сразу закрывается. taskAffinity="":
+             Samsung запускает её с очисткой задачи, и это не должна быть задача самого приложения -->
         <activity
             android:name=".widget.WidgetSettingsActivity"
             android:excludeFromRecents="true"
             android:exported="true"
+            android:taskAffinity=""
             android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
