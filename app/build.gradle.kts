@@ -61,5 +61,8 @@ dependencies {
     // Настройки и последний результат
     implementation("androidx.datastore:datastore-preferences:1.3.0")
 
+    // Проверки по расписанию
+    implementation("androidx.work:work-runtime:2.11.0")
+
     implementation("androidx.core:core-ktx:1.19.1")
 }

@@ -7,13 +7,12 @@ package io.github.efimov_r.ultraping.usecases
 
 import android.content.Context
 import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import io.github.efimov_r.ultraping.data.ChannelStatus
-import io.github.efimov_r.ultraping.data.NetworkType
 import io.github.efimov_r.ultraping.data.Snapshot
 import io.github.efimov_r.ultraping.data.UltraStore
 import io.github.efimov_r.ultraping.net.Deadline
 import io.github.efimov_r.ultraping.net.IpInfoClient
+import io.github.efimov_r.ultraping.net.NetworkUtil
 import io.github.efimov_r.ultraping.net.PingUtil
 import io.github.efimov_r.ultraping.util.ULog
 import io.github.efimov_r.ultraping.widget.WidgetUtil
@@ -57,8 +56,8 @@ class RefreshUseCase(context: Context) {
         val manager = context.getSystemService(ConnectivityManager::class.java)
         val network = manager.activeNetwork // сеть самого приложения: VPN другого профиля или VPN, из которого оно исключено, — не она
         val capabilities = network?.let(manager::getNetworkCapabilities)
-        val isVpn = capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true
-        val networkType = networkType(manager, capabilities, isVpn)
+        val isVpn = NetworkUtil.isVpn(capabilities)
+        val networkType = NetworkUtil.networkType(manager, capabilities)
         val addresses = manager.getLinkProperties(network)?.linkAddresses.orEmpty().map { it.address }
         val hasV4 = addresses.any { it is Inet4Address && !it.isLoopbackAddress }
         val hasV6 = addresses.any { it is Inet6Address && isGlobal(it) }
@@ -83,26 +82,6 @@ class RefreshUseCase(context: Context) {
         UltraStore.saveSnapshot(context, snapshot)
         ULog.i("Обновление готово, осталось ${deadline.leftMs()} мс")
         snapshot
-    }
-
-    // Через какую сеть идёт трафик. Под VPN — сеть, поверх которой он работает: Android добавляет её тип к типам VPN;
-    // не добавил — ищем среди подключённых сетей с интернетом не-VPN, Wi-Fi важнее мобильной
-    private fun networkType(manager: ConnectivityManager, capabilities: NetworkCapabilities?, isVpn: Boolean): NetworkType {
-        if (capabilities == null) return NetworkType.NONE
-        transportOf(capabilities)?.let { return it }
-        if (!isVpn) return NetworkType.OTHER
-
-        @Suppress("DEPRECATION") // замена — NetworkCallback, а он держит подписку; нам нужен снимок на момент замера
-        val underlying = manager.allNetworks.mapNotNull(manager::getNetworkCapabilities).filter { c ->
-            !c.hasTransport(NetworkCapabilities.TRANSPORT_VPN) && c.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-        }
-        return underlying.mapNotNull(::transportOf).minByOrNull { it.ordinal } ?: NetworkType.OTHER
-    }
-
-    private fun transportOf(capabilities: NetworkCapabilities): NetworkType? = when {
-        capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> NetworkType.WIFI
-        capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> NetworkType.CELLULAR
-        else -> null
     }
 
     // Внешний адрес получен — канал работает, даже если своего адреса у сети не видно (IPv4 через NAT64 в сетях

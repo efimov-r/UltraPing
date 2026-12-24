@@ -92,9 +92,10 @@ private val THEME_ICON_SIZE = 16.dp
 private const val DRAGGED_Z_INDEX = 1f
 
 private const val THEMES_KEY = "themes"
+private const val CHECKS_KEY = "checks"
 private const val DIVIDER_KEY = "divider"
 
-// Настройки: сверху темы виджетов, под чертой — серверы. Порядок серверов меняется перетаскиванием за ручку слева,
+// Настройки: сверху темы виджетов, под чертой — вход в «Уведомления», ниже — серверы. Порядок серверов меняется перетаскиванием за ручку слева,
 // нажатие на сервер открывает его окно: адрес, название, удаление
 @Composable
 fun SettingsScreen(
@@ -105,6 +106,7 @@ fun SettingsScreen(
     onMove: (ids: List<String>) -> Unit,
     onSave: (id: String?, name: String, host: String) -> Int?,
     onWidgetTheme: (WidgetTheme) -> Unit,
+    onOpenChecks: () -> Unit,
 ) {
     var isAddOpen by rememberSaveable { mutableStateOf(false) }
     var editId by rememberSaveable { mutableStateOf<String?>(null) } // сервер в открытом окне
@@ -172,6 +174,10 @@ fun SettingsScreen(
             item(key = THEMES_KEY) {
                 ThemePicker(selected = state.widgetTheme, onSelect = onWidgetTheme)
             }
+            item(key = CHECKS_KEY) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                ChecksRow(onClick = onOpenChecks)
+            }
             item(key = DIVIDER_KEY) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             }
@@ -232,6 +238,25 @@ fun SettingsScreen(
             onSave = { name, host -> onSave(server.id, name, host) },
             onDelete = { onDelete(server.id) },
             onDismiss = { editId = null },
+        )
+    }
+}
+
+// Вход на экран проверок по расписанию
+@Composable
+private fun ChecksRow(onClick: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = ULTRA_ROW_MIN_HEIGHT)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = ULTRA_SIDE_PADDING, vertical = ULTRA_ROW_VERTICAL_PADDING),
+    ) {
+        Text(text = stringResource(R.string.checks_title), style = MaterialTheme.typography.bodyLarge)
+        Text(
+            text = stringResource(R.string.checks_entry_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
@@ -372,6 +397,7 @@ private fun SettingsScreenPreview() {
             onMove = {},
             onSave = { _, _, _ -> null },
             onWidgetTheme = {},
+            onOpenChecks = {},
         )
     }
 }

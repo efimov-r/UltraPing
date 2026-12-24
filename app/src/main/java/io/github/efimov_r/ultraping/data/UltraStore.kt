@@ -27,6 +27,8 @@ object UltraStore {
     private val SNAPSHOT = stringPreferencesKey("snapshot")
     private val REFRESH_STARTED = longPreferencesKey("refreshStarted")
     private val WIDGET_THEME = stringPreferencesKey("widgetTheme")
+    private val CHECK_SETTINGS = stringPreferencesKey("checkSettings")
+    private val CHECK_STATE = stringPreferencesKey("checkState")
 
     private const val SNAPSHOT_VERSION = 2 // 2 — замер по каналам IPv4 и IPv6
 
@@ -71,6 +73,74 @@ object UltraStore {
             val snapshot = p[SNAPSHOT]?.let(::parseSnapshot) ?: return@edit
             p[SNAPSHOT] = snapshotToJson(snapshot.copy(results = snapshot.results.filterNot { it.serverId == serverId }))
         }
+    }
+
+    fun checkSettings(context: Context): Flow<CheckSettings> = context.dataStore.data.map { p -> parseCheckSettings(p[CHECK_SETTINGS]) }
+
+    suspend fun updateCheckSettings(context: Context, transform: (CheckSettings) -> CheckSettings) {
+        context.dataStore.edit { p -> p[CHECK_SETTINGS] = checkSettingsToJson(transform(parseCheckSettings(p[CHECK_SETTINGS]))) }
+    }
+
+    fun checkState(context: Context): Flow<CheckState> = context.dataStore.data.map { p -> parseCheckState(p[CHECK_STATE]) }
+
+    suspend fun updateCheckState(context: Context, transform: (CheckState) -> CheckState) {
+        context.dataStore.edit { p -> p[CHECK_STATE] = checkStateToJson(transform(parseCheckState(p[CHECK_STATE]))) }
+    }
+
+    private fun checkSettingsToJson(s: CheckSettings): String = JSONObject()
+        .put("isInternetOn", s.isInternetOn)
+        .put("isServersOn", s.isServersOn)
+        .put("intervalMin", s.intervalMin)
+        .put("isRecoveryOn", s.isRecoveryOn)
+        .put("baseIds", JSONArray(s.baseIds))
+        .put("watchedIds", JSONArray(s.watchedIds))
+        .toString()
+
+    private fun parseCheckSettings(json: String?): CheckSettings = runCatching {
+        if (json == null) return CheckSettings()
+        val o = JSONObject(json)
+        CheckSettings(
+            isInternetOn = o.getBoolean("isInternetOn"),
+            isServersOn = o.getBoolean("isServersOn"),
+            intervalMin = o.getInt("intervalMin"),
+            isRecoveryOn = o.getBoolean("isRecoveryOn"),
+            baseIds = o.stringSet("baseIds"),
+            watchedIds = o.stringSet("watchedIds"),
+        )
+    }.getOrElse { ex ->
+        ULog.e("Настройки проверок не прочитаны", ex)
+        CheckSettings()
+    }
+
+    private fun checkStateToJson(s: CheckState): String = JSONObject()
+        .put("internetDownSince", s.internetDownSince ?: JSONObject.NULL)
+        .put("serversDown", JSONObject(s.serversDown))
+        .put("vpnHosts", JSONArray(s.vpnHosts))
+        .put("lastTimeMillis", s.lastTimeMillis ?: JSONObject.NULL)
+        .put("lastOutcome", s.lastOutcome.name)
+        .put("unverifiedIds", JSONArray(s.unverifiedIds))
+        .toString()
+
+    private fun parseCheckState(json: String?): CheckState = runCatching {
+        if (json == null) return CheckState()
+        val o = JSONObject(json)
+        val down = o.getJSONObject("serversDown")
+        CheckState(
+            internetDownSince = o.longOrNull("internetDownSince"),
+            serversDown = down.keys().asSequence().associateWith { down.getLong(it) },
+            vpnHosts = o.stringSet("vpnHosts"),
+            lastTimeMillis = o.longOrNull("lastTimeMillis"),
+            lastOutcome = CheckOutcome.valueOf(o.getString("lastOutcome")),
+            unverifiedIds = o.stringSet("unverifiedIds"),
+        )
+    }.getOrElse { ex ->
+        ULog.e("Состояние проверок не прочитано", ex)
+        CheckState()
+    }
+
+    private fun JSONObject.stringSet(key: String): Set<String> {
+        val array = getJSONArray(key)
+        return List(array.length()) { i -> array.getString(i) }.toSet()
     }
 
     private fun serversToJson(servers: List<Server>): String {

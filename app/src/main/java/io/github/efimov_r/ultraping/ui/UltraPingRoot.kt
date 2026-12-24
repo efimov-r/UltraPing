@@ -13,6 +13,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.efimov_r.ultraping.ui.checks.ChecksRoute
+import io.github.efimov_r.ultraping.ui.checks.ChecksViewModel
 import io.github.efimov_r.ultraping.ui.main.MainScreen
 import io.github.efimov_r.ultraping.ui.main.MainViewModel
 import io.github.efimov_r.ultraping.ui.settings.SettingsScreen
@@ -22,11 +24,14 @@ import io.github.efimov_r.ultraping.ui.settings.SettingsViewModel
 @Composable
 fun UltraPingRoot() {
     var isSettingsOpen by rememberSaveable { mutableStateOf(false) }
+    var isChecksOpen by rememberSaveable { mutableStateOf(false) } // поверх настроек
     val mainViewModel: MainViewModel = viewModel()
 
-    BackHandler(enabled = isSettingsOpen) { isSettingsOpen = false }
+    BackHandler(enabled = isSettingsOpen) { if (isChecksOpen) isChecksOpen = false else isSettingsOpen = false }
 
-    if (isSettingsOpen) {
+    if (isSettingsOpen && isChecksOpen) {
+        ChecksRoute(viewModel = viewModel<ChecksViewModel>(), onBack = { isChecksOpen = false })
+    } else if (isSettingsOpen) {
         val settingsViewModel: SettingsViewModel = viewModel()
         val settingsState by settingsViewModel.state.collectAsStateWithLifecycle()
 
@@ -38,6 +43,7 @@ fun UltraPingRoot() {
             onMove = settingsViewModel::move,
             onSave = settingsViewModel::save,
             onWidgetTheme = settingsViewModel::setWidgetTheme,
+            onOpenChecks = { isChecksOpen = true },
         )
     } else {
         val mainState by mainViewModel.state.collectAsStateWithLifecycle()

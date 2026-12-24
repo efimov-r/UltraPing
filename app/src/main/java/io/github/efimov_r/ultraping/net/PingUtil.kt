@@ -13,6 +13,7 @@ import io.github.efimov_r.ultraping.data.ServerAddress
 import io.github.efimov_r.ultraping.util.ULog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import java.net.Inet4Address
@@ -38,6 +39,33 @@ object PingUtil {
         val v6 = addresses.firstOrNull { it is Inet6Address && useV6 }?.let { a -> async { measure(server, target, a, isVpn, deadline) } }
         PingResult(server.id, server.name, server.host, v4?.await(), v6?.await())
     }
+
+    // Для проверок по расписанию: отвечает ли сервер хоть по одному каналу. Сначала ICMP до первого ответа; молчит или
+    // включён VPN — одно соединение TCP: частые соединения без входа SSH-сервер мог бы принять за атаку. Под VPN
+    // соединение подтверждает он сам, поэтому там считается только первый байт
+    suspend fun isAlive(server: Server, isVpn: Boolean, deadline: Deadline): Boolean = withContext(Dispatchers.IO) {
+        val target = ServerAddress.parse(server.host) ?: ServerAddress(server.host, null)
+        val serverName = target.host.takeUnless(::isIpLiteral)
+        val addresses = deadline.within { InetAddress.getAllByName(target.host).toList() }.orEmpty()
+        val channels = listOfNotNull(addresses.firstOrNull { it is Inet4Address }, addresses.firstOrNull { it is Inet6Address })
+
+        val isAlive = channels.map { a ->
+            async {
+                if (!isVpn && hasIcmpReply(a, deadline)) return@async true
+                val attempt = TcpPing.attempt(a, target.tcpPort, serverName, deadline)
+                if (isVpn) attempt?.firstByteMs != null else attempt != null
+            }
+        }.awaitAll().any { it }
+        ULog.i("Проверка ${server.host}: ${if (isAlive) "отвечает" else "нет ответа"}, VPN: $isVpn")
+        isAlive
+    }
+
+    private fun hasIcmpReply(address: InetAddress, deadline: Deadline): Boolean = runCatching {
+        (1..COUNT).any { i ->
+            val timeout = deadline.timeout(ICMP_TIMEOUT_MS)
+            timeout != 0 && IcmpPing.echo(address, i, timeout) != null
+        }
+    }.getOrDefault(false)
 
     // Пинг — COUNT запросов ICMP; ни одного ответа, ICMP запрещён или включён VPN (туннель его не пропускает) — время
     // соединения TCP. Время до первого байта — всегда, по тем же попыткам TCP. ICMP и TCP идут одновременно
