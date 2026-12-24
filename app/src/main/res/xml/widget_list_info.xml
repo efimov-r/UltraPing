@@ -7,8 +7,10 @@
 
 <!-- minResizeWidth="200dp": не меньше 3 ячеек. Samsung сравнивает с реальной шириной ячеек — на Galaxy S24 Ultra это
      2 ячейки ≈ 156 dp, 3 ≈ 245 dp (в настройках виджета он же сообщает 187 и 294). В 2 ячейки не помещаются шапка
-     с кнопкой и значения -->
+     с кнопкой и значения.
+     widgetFeatures: «Настройки» — в меню долгого нажатия, при добавлении виджета не открываются -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="io.github.efimov_r.ultraping.widget.WidgetSettingsActivity"
     android:description="@string/widget_list_description"
     android:initialLayout="@layout/widget_list"
     android:previewLayout="@layout/widget_list_preview"
@@ -20,4 +22,5 @@
     android:targetCellWidth="3"
     android:targetCellHeight="3"
     android:updatePeriodMillis="0"
-    android:widgetCategory="home_screen" />
+    android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable|configuration_optional" />

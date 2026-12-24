@@ -29,6 +29,17 @@
             </intent-filter>
         </activity>
 
+        <!-- «Настройки» в меню долгого нажатия на виджет: открывает MainActivity и сразу закрывается -->
+        <activity
+            android:name=".widget.WidgetSettingsActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
         <!-- Обновление по нажатию на виджет: только на время замера -->
         <service
             android:name=".widget.RefreshService"
