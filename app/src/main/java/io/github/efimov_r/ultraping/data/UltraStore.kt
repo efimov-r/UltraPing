@@ -14,9 +14,11 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import io.github.efimov_r.ultraping.util.ULog
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.json.JSONArray
 import org.json.JSONObject
+import java.time.Instant
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "ultraping")
 
@@ -85,6 +87,31 @@ object UltraStore {
 
     suspend fun updateCheckState(context: Context, transform: (CheckState) -> CheckState) {
         context.dataStore.edit { p -> p[CHECK_STATE] = checkStateToJson(transform(parseCheckState(p[CHECK_STATE]))) }
+    }
+
+    suspend fun backup(context: Context): Backup {
+        val p = context.dataStore.data.first()
+        return Backup(
+            createdAt = Instant.now(),
+            widgetTheme = WidgetTheme.fromId(p[WIDGET_THEME]),
+            servers = p[SERVERS]?.let(::parseServers) ?: PRESET_SERVERS,
+            checks = parseCheckSettings(p[CHECK_SETTINGS]),
+        )
+    }
+
+    // Заменить все настройки копией, одной транзакцией. Из замера остаются только результаты серверов с прежним адресом,
+    // прежние сбои забываются
+    suspend fun restore(context: Context, backup: Backup) {
+        context.dataStore.edit { p ->
+            p[SERVERS] = serversToJson(backup.servers)
+            p[WIDGET_THEME] = backup.widgetTheme.id
+            p[CHECK_SETTINGS] = checkSettingsToJson(backup.checks)
+            p[CHECK_STATE] = checkStateToJson(CheckState(vpnHosts = parseCheckState(p[CHECK_STATE]).vpnHosts))
+
+            val snapshot = p[SNAPSHOT]?.let(::parseSnapshot) ?: return@edit
+            val hosts = backup.servers.associate { it.id to it.host }
+            p[SNAPSHOT] = snapshotToJson(snapshot.copy(results = snapshot.results.filter { hosts[it.serverId] == it.host }))
+        }
     }
 
     private fun checkSettingsToJson(s: CheckSettings): String = JSONObject()

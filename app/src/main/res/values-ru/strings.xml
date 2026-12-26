@@ -102,6 +102,24 @@
     <string name="notification_servers_up">Сервер снова отвечает</string>
     <string name="notification_problem_since">Сбой замечен в %1$s</string>
 
+    <!-- Резервная копия -->
+    <string name="backup_title">Резервная копия</string>
+    <string name="backup_entry_hint">Настройки в файле: сохранение и загрузка</string>
+    <string name="backup_hint">В файле — список серверов, тема виджета и настройки уведомлений. Он не зашифрован: адреса серверов прочитает любой, у кого есть файл</string>
+    <string name="backup_save">Сохранить в файл</string>
+    <string name="backup_load">Загрузить из файла</string>
+    <string name="backup_saved">Копия сохранена</string>
+    <string name="backup_restored">Настройки загружены из копии</string>
+    <string name="backup_confirm_title">Загрузить копию?</string>
+    <string name="backup_confirm_message">Серверов: %1$d, копия от %2$s. Текущие настройки будут заменены</string>
+    <string name="backup_confirm">Загрузить</string>
+    <string name="backup_error_format">Файл повреждён или это не копия UltraPing. Настройки не изменились</string>
+    <string name="backup_error_version">Копия сделана в более новой версии UltraPing. Настройки не изменились</string>
+    <string name="backup_error_server">Неверный или повторяющийся сервер в файле: %1$s. Настройки не изменились</string>
+    <string name="backup_error_read">Файл не прочитан. Настройки не изменились</string>
+    <string name="backup_error_save">Файл не сохранён</string>
+    <string name="backup_error_restore">Настройки не загружены</string>
+
     <!-- Виджет -->
     <string name="widget_list_name">UltraPing: серверы</string>
     <string name="widget_list_description">IP-адрес, страна и пинг каждого сервера по IPv4 и IPv6. Обновление — кнопкой на виджете</string>
@@ -127,4 +145,5 @@
     <string name="cancel">Отмена</string>
     <string name="add">Добавить</string>
     <string name="delete">Удалить</string>
+    <string name="ok">ОК</string>
 </resources>

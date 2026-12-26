@@ -195,7 +195,7 @@ private fun DeleteConfirmContent(
 }
 
 @Composable
-private fun DialogSurface(content: @Composable () -> Unit) {
+internal fun DialogSurface(content: @Composable () -> Unit) {
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -205,7 +205,7 @@ private fun DialogSurface(content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun DialogButtons(content: @Composable () -> Unit) {
+internal fun DialogButtons(content: @Composable () -> Unit) {
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(ULTRA_BUTTON_GAP, Alignment.End),

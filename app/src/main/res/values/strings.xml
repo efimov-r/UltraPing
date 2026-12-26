@@ -106,6 +106,24 @@
     <string name="notification_servers_up">Server responds again</string>
     <string name="notification_problem_since">Problem was noticed at %1$s</string>
 
+    <!-- Резервная копия -->
+    <string name="backup_title">Backup</string>
+    <string name="backup_entry_hint">Settings in a file: save and load</string>
+    <string name="backup_hint">The file holds the server list, widget theme and notification settings. It is not encrypted: server addresses can be read by anyone who has the file</string>
+    <string name="backup_save">Save to file</string>
+    <string name="backup_load">Load from file</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_restored">Settings loaded from the backup</string>
+    <string name="backup_confirm_title">Load the backup?</string>
+    <string name="backup_confirm_message">Servers: %1$d, backup of %2$s. Current settings will be replaced</string>
+    <string name="backup_confirm">Load</string>
+    <string name="backup_error_format">The file is damaged or is not an UltraPing backup. Settings are unchanged</string>
+    <string name="backup_error_version">The backup was made by a newer version of UltraPing. Settings are unchanged</string>
+    <string name="backup_error_server">Wrong or duplicate server in the file: %1$s. Settings are unchanged</string>
+    <string name="backup_error_read">The file could not be read. Settings are unchanged</string>
+    <string name="backup_error_save">The file could not be saved</string>
+    <string name="backup_error_restore">Settings could not be loaded</string>
+
     <!-- Виджет -->
     <string name="widget_list_name">UltraPing: servers</string>
     <string name="widget_list_description">IP address, country and ping of each server over IPv4 and IPv6. Refreshed by the button on the widget</string>
@@ -140,4 +158,5 @@
     <string name="cancel">Cancel</string>
     <string name="add">Add</string>
     <string name="delete">Delete</string>
+    <string name="ok">OK</string>
 </resources>

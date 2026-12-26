@@ -91,11 +91,12 @@ private val THEME_ICON_SIZE = 16.dp
 
 private const val DRAGGED_Z_INDEX = 1f
 
-private const val THEMES_KEY = "themes"
-private const val CHECKS_KEY = "checks"
-private const val DIVIDER_KEY = "divider"
+private const val THEMES_KEY = 0 // числа: с id сервера из загруженной копии (строка) не совпадут
+private const val CHECKS_KEY = 1
+private const val BACKUP_KEY = 2
+private const val DIVIDER_KEY = 3
 
-// Настройки: сверху темы виджетов, под чертой — вход в «Уведомления», ниже — серверы. Порядок серверов меняется перетаскиванием за ручку слева,
+// Настройки: сверху темы виджетов, под чертой — «Уведомления» и «Резервная копия», ниже — серверы. Порядок серверов меняется перетаскиванием за ручку слева,
 // нажатие на сервер открывает его окно: адрес, название, удаление
 @Composable
 fun SettingsScreen(
@@ -107,6 +108,7 @@ fun SettingsScreen(
     onSave: (id: String?, name: String, host: String) -> Int?,
     onWidgetTheme: (WidgetTheme) -> Unit,
     onOpenChecks: () -> Unit,
+    onOpenBackup: () -> Unit,
 ) {
     var isAddOpen by rememberSaveable { mutableStateOf(false) }
     var editId by rememberSaveable { mutableStateOf<String?>(null) } // сервер в открытом окне
@@ -176,7 +178,19 @@ fun SettingsScreen(
             }
             item(key = CHECKS_KEY) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                ChecksRow(onClick = onOpenChecks)
+                EntryRow(
+                    title = stringResource(R.string.checks_title),
+                    hint = stringResource(R.string.checks_entry_hint),
+                    onClick = onOpenChecks,
+                )
+            }
+            item(key = BACKUP_KEY) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                EntryRow(
+                    title = stringResource(R.string.backup_title),
+                    hint = stringResource(R.string.backup_entry_hint),
+                    onClick = onOpenBackup,
+                )
             }
             item(key = DIVIDER_KEY) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -242,9 +256,9 @@ fun SettingsScreen(
     }
 }
 
-// Вход на экран проверок по расписанию
+// Вход на экран проверок или в окно резервной копии
 @Composable
-private fun ChecksRow(onClick: () -> Unit) {
+private fun EntryRow(title: String, hint: String, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -252,9 +266,9 @@ private fun ChecksRow(onClick: () -> Unit) {
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = ULTRA_SIDE_PADDING, vertical = ULTRA_ROW_VERTICAL_PADDING),
     ) {
-        Text(text = stringResource(R.string.checks_title), style = MaterialTheme.typography.bodyLarge)
+        Text(text = title, style = MaterialTheme.typography.bodyLarge)
         Text(
-            text = stringResource(R.string.checks_entry_hint),
+            text = hint,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -398,6 +412,7 @@ private fun SettingsScreenPreview() {
             onSave = { _, _, _ -> null },
             onWidgetTheme = {},
             onOpenChecks = {},
+            onOpenBackup = {},
         )
     }
 }
