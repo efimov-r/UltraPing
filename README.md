@@ -39,8 +39,8 @@
   Опорные и проверяемые серверы выбираются из общего списка. О сбое сообщается один раз и только если он повторился
   через минуту; о восстановлении — по желанию. Каждая проверка — полный замер: обновляет приложение и виджет. Экран
   настроек показывает, что в энергосбережении Android мешает проверкам, и открывает нужную страницу настроек.
-- **Резервная копия** — настройки в файле JSON: серверы, тема виджета, уведомления. Место выбирается в системном окне;
-  загрузка проверяет файл и после подтверждения заменяет текущие настройки целиком. Замеры и IP в файл не попадают.
+- **Резервная копия** — настройки в файле JSON: серверы, тема виджета, уведомления. Место выбирается
+  в файловом менеджере mftlrs, если он установлен, иначе — в системном окне; восстановление проверяет файл и после подтверждения заменяет текущие настройки целиком. Замеры и IP в файл не попадают.
 - **Пять тем виджета**, от темы устройства не зависят. Приложение — светлое или тёмное, как система.
 
 ## Как меряется
@@ -89,7 +89,7 @@
 
 | Что | Лицензия |
 |---|---|
-| Значки [Material Icons](https://github.com/google/material-design-icons) (Google): refresh, settings, arrow_back, add, delete, drag_indicator, vpn_key, wifi, signal_cellular_alt — в `app/src/main/res/drawable/ic_*.xml` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| Значки [Material Icons](https://github.com/google/material-design-icons) (Google): refresh, settings, arrow_back, add, delete, drag_indicator, vpn_key, wifi, signal_cellular_alt, save, folder_open — в `app/src/main/res/drawable/ic_*.xml` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | Библиотеки AndroidX (Compose, Lifecycle, DataStore, WorkManager, Core) и kotlinx.coroutines | Apache License 2.0 |
 
 Apache License 2.0 совместима с GPL-3.0. Значок приложения нарисован для проекта.

@@ -12,12 +12,16 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.window.Dialog
@@ -40,7 +44,6 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-private const val MIME_JSON = "application/json"
 private const val MIME_ANY = "*/*" // не все файловые менеджеры и облака знают тип .json
 
 // Окно резервной копии: выбор действия, подтверждение загрузки и итог — в одном окне
@@ -48,10 +51,10 @@ private const val MIME_ANY = "*/*" // не все файловые менедж�
 fun BackupRoute(viewModel: BackupViewModel) {
     val context = LocalContext.current
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val saveLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(MIME_JSON)) { uri ->
+    val saveLauncher = rememberLauncherForActivityResult(CreateBackupFile()) { uri ->
         uri?.let(viewModel::save)
     }
-    val loadLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+    val loadLauncher = rememberLauncherForActivityResult(OpenBackupFile()) { uri ->
         uri?.let(viewModel::load)
     }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -104,10 +107,14 @@ private fun MenuContent(
         DialogText(title = stringResource(R.string.backup_title), text = stringResource(R.string.backup_hint))
 
         UltraFilledTonalButton(onClick = onSave, modifier = Modifier.fillMaxWidth(), enabled = !isBusy) {
+            Icon(painterResource(R.drawable.ic_save), contentDescription = null)
+            Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.backup_save))
         }
         Spacer(Modifier.height(ULTRA_BUTTON_GAP))
         UltraFilledTonalButton(onClick = onLoad, modifier = Modifier.fillMaxWidth(), enabled = !isBusy) {
+            Icon(painterResource(R.drawable.ic_folder_open), contentDescription = null)
+            Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(stringResource(R.string.backup_load))
         }
 
